@@ -2331,6 +2331,7 @@
       }
 
       // ================= QUICK AI IMPORT =================
+     // ================= QUICK AI IMPORT =================
       function openAiImportModal() {
         var apiKey = getAiKey();
         if (!apiKey) {
@@ -2339,7 +2340,7 @@
             '<p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">Paste your free Google AI Studio Gemini API key to enable voice-to-app imports. It is stored privately in this browser only.</p>' +
             '<div class="field">' +
               '<label for="quick-ai-key-input">Gemini API Key</label>' +
-              '<input id="quick-ai-key-input" class="input" type="password" placeholder="AIzaSy..." />' +
+              '<input id="quick-ai-key-input" class="input" type="password" placeholder="AQ... or AIzaSy..." />' +
             '</div>' +
             '<div class="modal-actions">' +
               '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
@@ -2361,15 +2362,15 @@
 
         openModal(
           'Quick AI Import',
-          '<p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">Use your keyboard microphone or type everything you want added. Gemini will sort it into your Habits, To-Do, Calendar, and Notes.</p>' +
+          '<p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">Type or dictate what you want to add, edit, complete, or delete across Habits, To-Do, Calendar, and Notes.</p>' +
           '<form id="ai-import-form">' +
             '<div class="field">' +
-              '<textarea id="ai-import-text" class="textarea" required placeholder="e.g., Add a high priority task to polish my Business IA ratios tomorrow, a calendar block from 4:30 to 6 PM for Deep Work, and a note with two ideas for my TOK essay..."></textarea>' +
+              '<textarea id="ai-import-text" class="textarea" required placeholder="e.g., Add a high priority task to polish my Business IA tomorrow, mark my math task done, or delete my 10k steps habit..."></textarea>' +
             '</div>' +
             '<div id="ai-import-status" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;min-height:18px;"></div>' +
             '<div class="modal-actions">' +
               '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
-              '<button type="submit" class="btn btn-primary" id="btn-run-ai-import">Add to Momentum</button>' +
+              '<button type="submit" class="btn btn-primary" id="btn-run-ai-import">Run with Gemini</button>' +
             '</div>' +
           '</form>'
         );
@@ -2386,27 +2387,45 @@
           var submitBtn = document.getElementById('btn-run-ai-import');
           var statusEl = document.getElementById('ai-import-status');
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Parsing...';
-          statusEl.textContent = 'Sorting your items with Gemini...';
+          submitBtn.textContent = 'Thinking...';
+          statusEl.textContent = 'Reading your request with Gemini...';
 
           try {
             var todayStr = toYMD(new Date());
             var weekday = new Date().toLocaleDateString('en-US', { weekday: 'long' });
             var existingTags = state.tags.join(', ') || 'none';
 
+            var snapshot = {
+              habits: state.habits.map(function (h) { return { id: h.id, name: h.name, minViable: h.minViable }; }),
+              todos: state.todos.map(function (t) { return { id: t.id, title: t.title, priority: t.priority, tag: t.tag, dueDate: t.dueDate, done: t.done }; }),
+              events: state.events.map(function (ev) { return { id: ev.id, title: ev.title, date: ev.date, startTime: ev.startTime, endTime: ev.endTime, color: ev.color }; }),
+              notes: state.notes.map(function (n) { return { id: n.id, title: n.title, pinned: n.pinned }; })
+            };
+
             var sysPrompt =
-              'You are a structured data parser for a personal organization app called Momentum. ' +
+              'You are a structured command parser for a personal organization app called Momentum. ' +
               'Today is ' + weekday + ', ' + todayStr + '. ' +
-              'Existing user tags: ' + existingTags + '. ' +
-              'Parse the user message and return ONLY valid JSON with this exact shape: ' +
+              'Existing tags: ' + existingTags + '. ' +
+              'Current app items (use exact IDs when editing or deleting): ' + JSON.stringify(snapshot) + '. ' +
+              'Return ONLY valid JSON with this exact shape: ' +
               '{"habits":[{"name":"string","minViable":"string"}],' +
               '"todos":[{"title":"string","priority":"High|Medium|Low","tag":"string","dueDate":"YYYY-MM-DD or empty"}],' +
               '"events":[{"title":"string","date":"YYYY-MM-DD","startTime":"HH:MM","endTime":"HH:MM","color":"emerald|amber|sky|indigo|rose","note":"string"}],' +
-              '"notes":[{"title":"string","content":"string","pinned":false}]}. ' +
-              'Use empty arrays [] for categories not mentioned. Use 24-hour HH:MM format for times. Keep existing tag names if they match.';
+              '"notes":[{"title":"string","content":"string","pinned":false}],' +
+              '"updates":[' +
+                '{"type":"habit|todo|event|note","id":"exact_id","fields":{"name":"optional","minViable":"optional","title":"optional","priority":"High|Medium|Low","tag":"optional","dueDate":"optional","done":true,"date":"optional","startTime":"optional","endTime":"optional","color":"optional","note":"optional","content":"optional","pinned":true}}' +
+              '],' +
+              '"deletes":[' +
+                '{"type":"habit|todo|event|note","id":"exact_id"}' +
+              '],' +
+              '"clearTabs":["habits|todos|events|notes"]}. ' +
+              'Rules: Use empty arrays [] for unused keys. For times use 24-hour HH:MM. ' +
+              'Only put a tab in clearTabs if the user explicitly asks to delete ALL items in that tab/category (e.g., "delete all habits" -> ["habits"]). ' +
+              'Keep existing tag names if they match.';
 
             var res = await fetch(
-'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey),              {
+              'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey),
+              {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -2425,18 +2444,34 @@
             var rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '{}';
             var parsed = JSON.parse(rawText);
 
-            var addedHabits = 0, addedTodos = 0, addedEvents = 0, addedNotes = 0;
+            var adds = {
+              habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+              todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+              events: Array.isArray(parsed.events) ? parsed.events : [],
+              notes: Array.isArray(parsed.notes) ? parsed.notes : []
+            };
+            var updates = Array.isArray(parsed.updates) ? parsed.updates : [];
+            var deletes = Array.isArray(parsed.deletes) ? parsed.deletes : [];
+            var clearTabs = Array.isArray(parsed.clearTabs) ? parsed.clearTabs : [];
 
-            if (Array.isArray(parsed.habits)) {
-              parsed.habits.forEach(function (h) {
+            var totalAdds = adds.habits.length + adds.todos.length + adds.events.length + adds.notes.length;
+            if (totalAdds + updates.length + deletes.length + clearTabs.length === 0) {
+              statusEl.textContent = 'No actionable items found. Try rephrasing.';
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Run with Gemini';
+              return;
+            }
+
+            function applyAiActions() {
+              var addedH = 0, addedT = 0, addedE = 0, addedN = 0, updatedCount = 0, deletedCount = 0, clearedCount = 0;
+
+              adds.habits.forEach(function (h) {
                 if (h && h.name) {
                   state.habits.unshift({ id: uid(), name: String(h.name).trim(), minViable: String(h.minViable || '').trim(), logs: {} });
-                  addedHabits++;
+                  addedH++;
                 }
               });
-            }
-            if (Array.isArray(parsed.todos)) {
-              parsed.todos.forEach(function (t) {
+              adds.todos.forEach(function (t) {
                 if (t && t.title) {
                   var tagName = String(t.tag || '').trim();
                   if (tagName && !state.tags.some(function (x) { return x.toLowerCase() === tagName.toLowerCase(); })) {
@@ -2451,12 +2486,10 @@
                     dueDate: /^\d{4}-\d{2}-\d{2}$/.test(String(t.dueDate || '')) ? String(t.dueDate) : '',
                     done: false
                   });
-                  addedTodos++;
+                  addedT++;
                 }
               });
-            }
-            if (Array.isArray(parsed.events)) {
-              parsed.events.forEach(function (ev) {
+              adds.events.forEach(function (ev) {
                 if (ev && ev.title && ev.date && ev.startTime && ev.endTime) {
                   var color = ['emerald', 'amber', 'sky', 'indigo', 'rose'].indexOf(ev.color) !== -1 ? ev.color : 'emerald';
                   state.events.push({
@@ -2468,12 +2501,10 @@
                     color: color,
                     note: String(ev.note || '').trim()
                   });
-                  addedEvents++;
+                  addedE++;
                 }
               });
-            }
-            if (Array.isArray(parsed.notes)) {
-              parsed.notes.forEach(function (n) {
+              adds.notes.forEach(function (n) {
                 if (n && (n.title || n.content)) {
                   state.notes.unshift({
                     id: uid(),
@@ -2482,37 +2513,94 @@
                     pinned: Boolean(n.pinned),
                     updatedAt: Date.now()
                   });
-                  addedNotes++;
+                  addedN++;
                 }
               });
+
+              updates.forEach(function (u) {
+                if (!u || !u.id || !u.fields) return;
+                var list = u.type === 'habit' ? state.habits : u.type === 'todo' ? state.todos : u.type === 'event' ? state.events : u.type === 'note' ? state.notes : null;
+                if (!list) return;
+                var item = list.find(function (x) { return x.id === u.id; });
+                if (!item) return;
+                Object.keys(u.fields).forEach(function (k) {
+                  if (u.fields[k] !== undefined && u.fields[k] !== null && u.fields[k] !== '') {
+                    item[k] = u.fields[k];
+                  }
+                });
+                if (u.type === 'note') item.updatedAt = Date.now();
+                updatedCount++;
+              });
+
+              deletes.forEach(function (d) {
+                if (!d || !d.id) return;
+                if (d.type === 'habit') {
+                  var bl = state.habits.length;
+                  state.habits = state.habits.filter(function (x) { return x.id !== d.id; });
+                  if (state.habits.length < bl) deletedCount++;
+                } else if (d.type === 'todo') {
+                  var tl = state.todos.length;
+                  state.todos = state.todos.filter(function (x) { return x.id !== d.id; });
+                  if (state.todos.length < tl) deletedCount++;
+                } else if (d.type === 'event') {
+                  var el = state.events.length;
+                  state.events = state.events.filter(function (x) { return x.id !== d.id; });
+                  if (state.events.length < el) deletedCount++;
+                } else if (d.type === 'note') {
+                  var nl = state.notes.length;
+                  state.notes = state.notes.filter(function (x) { return x.id !== d.id; });
+                  if (state.notes.length < nl) deletedCount++;
+                }
+              });
+
+              clearTabs.forEach(function (tab) {
+                if (tab === 'habits') { state.habits = []; clearedCount++; }
+                if (tab === 'todos') { state.todos = []; clearedCount++; }
+                if (tab === 'events') { state.events = []; clearedCount++; }
+                if (tab === 'notes') { state.notes = []; clearedCount++; }
+              });
+
+              saveState();
+              renderAll();
+              closeModal();
+
+              var summary = [];
+              if (addedH) summary.push('+' + addedH + ' habit' + (addedH > 1 ? 's' : ''));
+              if (addedT) summary.push('+' + addedT + ' task' + (addedT > 1 ? 's' : ''));
+              if (addedE) summary.push('+' + addedE + ' event' + (addedE > 1 ? 's' : ''));
+              if (addedN) summary.push('+' + addedN + ' note' + (addedN > 1 ? 's' : ''));
+              if (updatedCount) summary.push(updatedCount + ' updated');
+              if (deletedCount) summary.push(deletedCount + ' deleted');
+              if (clearedCount) summary.push(clearedCount + ' tab' + (clearedCount > 1 ? 's' : '') + ' cleared');
+              showToast(summary.length ? summary.join(', ') : 'Done');
             }
 
-            var totalAdded = addedHabits + addedTodos + addedEvents + addedNotes;
-            if (totalAdded === 0) {
-              statusEl.textContent = 'No actionable items found. Try rephrasing.';
-              submitBtn.disabled = false;
-              submitBtn.textContent = 'Add to Momentum';
-              return;
+            if (deletes.length > 0 || clearTabs.length > 0) {
+              var parts = [];
+              if (clearTabs.length) parts.push('clear all ' + clearTabs.join(', '));
+              if (deletes.length) parts.push('delete ' + deletes.length + ' item' + (deletes.length > 1 ? 's' : ''));
+              if (updates.length) parts.push('update ' + updates.length + ' item' + (updates.length > 1 ? 's' : ''));
+              if (totalAdds) parts.push('add ' + totalAdds + ' item' + (totalAdds > 1 ? 's' : ''));
+
+              openModal(
+                'Confirm AI Changes',
+                '<p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;">Gemini is about to <strong style="color:var(--text);">' + esc(parts.join(', ')) + '</strong>. Proceed?</p>' +
+                '<div class="modal-actions">' +
+                  '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
+                  '<button type="button" class="btn btn-danger" id="btn-confirm-ai-actions">Confirm</button>' +
+                '</div>'
+              );
+              document.getElementById('btn-confirm-ai-actions').addEventListener('click', applyAiActions);
+            } else {
+              applyAiActions();
             }
-
-            saveState();
-            renderAll();
-            closeModal();
-
-            var summary = [];
-            if (addedHabits) summary.push(addedHabits + ' habit' + (addedHabits > 1 ? 's' : ''));
-            if (addedTodos) summary.push(addedTodos + ' task' + (addedTodos > 1 ? 's' : ''));
-            if (addedEvents) summary.push(addedEvents + ' event' + (addedEvents > 1 ? 's' : ''));
-            if (addedNotes) summary.push(addedNotes + ' note' + (addedNotes > 1 ? 's' : ''));
-            showToast('Added ' + summary.join(', '));
           } catch (err) {
             statusEl.textContent = err.message || 'Failed to parse with Gemini.';
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Add to Momentum';
+            submitBtn.textContent = 'Run with Gemini';
           }
         });
       }
-
       // ================= SETTINGS =================
       function openSettingsModal() {
         var cloudInfo = (window.momentumCloud && window.momentumCloud.getStatus) ? window.momentumCloud.getStatus() : { mode: 'local', email: null, uid: null };
