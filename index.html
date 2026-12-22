@@ -1484,4 +1484,1589 @@
               <p class="section-sub">Date-based 24-hour schedule. Past weeks are always preserved.</p>
             </div>
             <button type="button" class="btn btn-primary" id="btn-new-event">
-              <svg width="16" height="16" viewBox="0 0 2
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Event</span>
+            </button>
+          </div>
+
+          <div class="cal-toolbar">
+            <div class="segmented">
+              <button type="button" id="cal-prev" title="Previous Week" aria-label="Previous Week">&larr;</button>
+              <button type="button" id="cal-today">Today</button>
+              <button type="button" id="cal-next" title="Next Week" aria-label="Next Week">&rarr;</button>
+            </div>
+            <div class="cal-range" id="cal-range-label"></div>
+            <div class="segmented">
+              <button type="button" id="cal-mode-week">Week</button>
+              <button type="button" id="cal-mode-day">Day</button>
+            </div>
+          </div>
+
+          <div class="cal-day-tabs" id="cal-day-tabs" style="display:none;"></div>
+
+          <div class="cal-shell">
+            <div class="cal-header" id="cal-header"></div>
+            <div class="cal-scroll" id="cal-scroll">
+              <div class="cal-body" id="cal-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: NOTES -->
+        <section id="panel-notes" class="tab-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Notes</h2>
+              <p class="section-sub">Distraction-free scratchpad for ideas and quick dumps.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-new-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Note</span>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="input search-input" id="note-search" placeholder="Search notes..." />
+          </div>
+
+          <div id="notes-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating AI Quick Import Button -->
+  <button type="button" class="ai-fab" id="btn-ai-import" title="Quick AI Import" aria-label="Quick AI Import">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+    </svg>
+  </button>
+
+  <!-- Mobile Bottom Navigation (Exactly 4 Tabs) -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mob-btn active" data-tab="streaks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.5 4.2 6.5 7.2 6.5 13a6.5 6.5 0 0 1-13 0c0-3 1.7-5.8 3.7-7.8-.3 2.3 1 4 2.4 4 1.1 0 2-2.6.4-9.2z"/></svg>
+      <span>Streaks</span>
+    </button>
+    <button type="button" class="mob-btn" data-tab="todos">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>To-Do</span>
+    </button>
+    <button type="button" class="mob-btn" data-tab="calendar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Calendar</span>
+    </button>
+    <button type="button" class="mob-btn" data-tab="notes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>Notes</span>
+    </button>
+  </nav>
+
+  <!-- Universal Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'momentum_v4_data';
+      var AI_KEY_STORAGE = 'momentum_gemini_api_key';
+      var HOUR_PX = 52;
+      var DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      var RING_CIRC = 263.89;
+
+      var state = createEmptyState();
+      var todoStatusFilter = 'all';
+      var todoTagFilter = 'ALL';
+      var noteQuery = '';
+      var calendarMode = window.innerWidth >= 768 ? 'week' : 'day';
+      var weekStart = getMonday(new Date());
+      var selectedDateStr = toYMD(new Date());
+      var calendarAutoScrolled = false;
+      var toastTimer = null;
+
+      function createEmptyState() {
+        return {
+          activeTab: 'streaks',
+          habits: [],
+          tags: [],
+          todos: [],
+          events: [],
+          notes: []
+        };
+      }
+
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function toYMD(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function parseYMD(str) {
+        var parts = String(str || '').split('-');
+        if (parts.length !== 3) return new Date();
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function addDays(d, n) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      }
+
+      function getMonday(d) {
+        var base = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        var day = base.getDay();
+        var diff = day === 0 ? -6 : 1 - day;
+        base.setDate(base.getDate() + diff);
+        return base;
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function timeToMin(t) {
+        var parts = String(t || '09:00').split(':');
+        return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+      }
+
+      function fmtHour(h) {
+        if (h === 0) return '12 AM';
+        if (h < 12) return h + ' AM';
+        if (h === 12) return '12 PM';
+        return (h - 12) + ' PM';
+      }
+
+      function fmtTime12(t) {
+        var parts = String(t || '09:00').split(':');
+        var h = parseInt(parts[0], 10) || 0;
+        var m = String(parseInt(parts[1], 10) || 0).padStart(2, '0');
+        var suffix = h >= 12 ? 'PM' : 'AM';
+        var hr = h % 12 === 0 ? 12 : h % 12;
+        return hr + ':' + m + ' ' + suffix;
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createEmptyState();
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return createEmptyState();
+          return {
+            activeTab: ['streaks', 'todos', 'calendar', 'notes'].indexOf(parsed.activeTab) !== -1 ? parsed.activeTab : 'streaks',
+            habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+            tags: Array.isArray(parsed.tags) ? parsed.tags : [],
+            todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+            events: Array.isArray(parsed.events) ? parsed.events : [],
+            notes: Array.isArray(parsed.notes) ? parsed.notes : []
+          };
+        } catch (err) {
+          return createEmptyState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota / privacy mode errors
+        }
+        if (window.momentumCloud && typeof window.momentumCloud.push === 'function') {
+          window.momentumCloud.push(state);
+        }
+      }
+
+      function getAiKey() {
+        try {
+          return (localStorage.getItem(AI_KEY_STORAGE) || '').trim();
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function updateHeaderDates() {
+        var label = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        var sd = document.getElementById('sidebar-date');
+        var md = document.getElementById('mobile-date');
+        if (sd) sd.textContent = label;
+        if (md) md.textContent = label;
+      }
+
+      // ================= STREAKS =================
+      function calcStreak(habit) {
+        var logs = habit.logs || {};
+        var streak = 0;
+        var today = new Date();
+        var todayKey = toYMD(today);
+        var startOffset = (logs[todayKey] === 'done' || logs[todayKey] === 'frozen') ? 0 : 1;
+
+        for (var i = startOffset; i < 400; i++) {
+          var key = toYMD(addDays(today, -i));
+          var status = logs[key];
+          if (status === 'done') {
+            streak++;
+          } else if (status === 'frozen') {
+            continue;
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function renderStreaks() {
+        var todayKey = toYMD(new Date());
+        var total = state.habits.length;
+        var doneCount = 0;
+        var totalFlame = 0;
+
+        for (var i = 0; i < state.habits.length; i++) {
+          var h = state.habits[i];
+          var st = (h.logs || {})[todayKey];
+          if (st === 'done' || st === 'frozen') doneCount++;
+          totalFlame += calcStreak(h);
+        }
+
+        var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+        var ring = document.getElementById('progress-ring');
+        if (ring) {
+          ring.setAttribute('stroke-dashoffset', String(RING_CIRC * (1 - pct / 100)));
+        }
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('habits-done-count').textContent = String(doneCount);
+        document.getElementById('habits-total-count').textContent = String(total);
+        document.getElementById('total-flame').textContent = String(totalFlame);
+
+        var container = document.getElementById('habits-container');
+        if (total === 0) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.5c1.5 4.2 6.5 7.2 6.5 13a6.5 6.5 0 0 1-13 0c0-3 1.7-5.8 3.7-7.8-.3 2.3 1 4 2.4 4 1.1 0 2-2.6.4-9.2z"/></svg></div>' +
+              '<h3 class="empty-title">No daily habits yet</h3>' +
+              '<p class="empty-text">Add your first non-negotiable habit to start building momentum and tracking your streak.</p>' +
+              '<button type="button" class="btn btn-primary" data-action="new-habit">+ New Habit</button>' +
+            '</div>';
+          return;
+        }
+
+        var last7 = [];
+        var now = new Date();
+        for (var d = 6; d >= 0; d--) {
+          var dt = addDays(now, -d);
+          last7.push({
+            key: toYMD(dt),
+            label: dt.toLocaleDateString('en-US', { weekday: 'narrow' })
+          });
+        }
+
+        var html = '<div class="habits-grid">';
+        for (var k = 0; k < state.habits.length; k++) {
+          var hb = state.habits[k];
+          var logs = hb.logs || {};
+          var todayStatus = logs[todayKey] || '';
+          var streak = calcStreak(hb);
+          var cardCls = 'habit-card' + (todayStatus === 'done' ? ' is-done' : todayStatus === 'frozen' ? ' is-frozen' : '');
+
+          var dotsHtml = '';
+          for (var x = 0; x < last7.length; x++) {
+            var s = logs[last7[x].key] || '';
+            dotsHtml += '<div class="week-dot ' + (s === 'done' ? 'done' : s === 'frozen' ? 'frozen' : '') + '"><span>' + esc(last7[x].label) + '</span><span class="dot-circle"></span></div>';
+          }
+
+          html +=
+            '<article class="' + cardCls + '">' +
+              '<div class="habit-top">' +
+                '<div>' +
+                  '<h3 class="habit-name">' + esc(hb.name) + '</h3>' +
+                  (hb.minViable ? '<p class="habit-mv">Min viable: ' + esc(hb.minViable) + '</p>' : '') +
+                '</div>' +
+                '<span class="streak-badge">' +
+                  '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c1.5 4.2 6.5 7.2 6.5 13a6.5 6.5 0 0 1-13 0c0-3 1.7-5.8 3.7-7.8-.3 2.3 1 4 2.4 4 1.1 0 2-2.6.4-9.2z"/></svg>' +
+                  '<span>' + streak + '</span>' +
+                '</span>' +
+              '</div>' +
+              '<div class="week-dots">' + dotsHtml + '</div>' +
+              '<div class="habit-actions">' +
+                '<div class="habit-primary-actions">' +
+                  '<button type="button" class="btn btn-sm ' + (todayStatus === 'done' ? 'btn-primary' : 'btn-secondary') + '" data-action="toggle-habit-done" data-id="' + esc(hb.id) + '">' + (todayStatus === 'done' ? 'Done ✓' : 'Done') + '</button>' +
+                  '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-habit-freeze" data-id="' + esc(hb.id) + '" style="' + (todayStatus === 'frozen' ? 'border-color:#38bdf8;color:#38bdf8;' : '') + '">' + (todayStatus === 'frozen' ? 'Frozen ❄' : 'Freeze') + '</button>' +
+                '</div>' +
+                '<div style="display:flex;gap:4px;">' +
+                  '<button type="button" class="icon-btn" data-action="edit-habit" data-id="' + esc(hb.id) + '" title="Edit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></button>' +
+                  '<button type="button" class="icon-btn danger" data-action="delete-habit" data-id="' + esc(hb.id) + '" title="Delete"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+        html += '</div>';
+        container.innerHTML = html;
+      }
+
+      function openHabitModal(habitId) {
+        var existing = habitId ? state.habits.find(function (x) { return x.id === habitId; }) : null;
+        openModal(
+          existing ? 'Edit Habit' : 'New Habit',
+          '<form id="habit-form">' +
+            '<div class="field">' +
+              '<label for="habit-name-input">Habit Name</label>' +
+              '<input id="habit-name-input" class="input" type="text" required placeholder="e.g., Daily ab training" value="' + esc(existing ? existing.name : '') + '" />' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="habit-mv-input">Minimum Viable Version (Optional)</label>' +
+              '<input id="habit-mv-input" class="input" type="text" placeholder="e.g., 1 minute plank on busy days" value="' + esc(existing ? existing.minViable : '') + '" />' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary">' + (existing ? 'Save Habit' : 'Create Habit') + '</button>' +
+            '</div>' +
+          '</form>'
+        );
+
+        document.getElementById('habit-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('habit-name-input').value.trim();
+          var minViable = document.getElementById('habit-mv-input').value.trim();
+          if (!name) return;
+          if (existing) {
+            existing.name = name;
+            existing.minViable = minViable;
+            showToast('Habit updated');
+          } else {
+            state.habits.unshift({ id: uid(), name: name, minViable: minViable, logs: {} });
+            showToast('Habit added');
+          }
+          saveState();
+          closeModal();
+          renderStreaks();
+        });
+      }
+
+      // ================= TO-DO & CUSTOM TAGS =================
+      function renderTodos() {
+        var statusBtns = document.querySelectorAll('#todo-status-pills .pill');
+        for (var i = 0; i < statusBtns.length; i++) {
+          statusBtns[i].classList.toggle('active', statusBtns[i].getAttribute('data-status') === todoStatusFilter);
+        }
+
+        if (todoTagFilter !== 'ALL' && state.tags.indexOf(todoTagFilter) === -1) {
+          todoTagFilter = 'ALL';
+        }
+
+        var tagBar = document.getElementById('todo-tag-pills');
+        var tagHtml = '<button type="button" class="pill ' + (todoTagFilter === 'ALL' ? 'active' : '') + '" data-tag="ALL">All Tags</button>';
+        for (var t = 0; t < state.tags.length; t++) {
+          var tg = state.tags[t];
+          tagHtml += '<button type="button" class="pill ' + (todoTagFilter === tg ? 'active' : '') + '" data-tag="' + esc(tg) + '">' + esc(tg) + '</button>';
+        }
+        tagHtml += '<button type="button" class="pill add-pill" data-action="manage-tags">+ Tag</button>';
+        tagBar.innerHTML = tagHtml;
+
+        var filtered = state.todos.filter(function (item) {
+          if (todoStatusFilter === 'active' && item.done) return false;
+          if (todoStatusFilter === 'done' && !item.done) return false;
+          if (todoTagFilter !== 'ALL' && item.tag !== todoTagFilter) return false;
+          return true;
+        });
+
+        var container = document.getElementById('todos-container');
+        if (filtered.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg></div>' +
+              '<h3 class="empty-title">' + (state.todos.length === 0 ? 'Your to-do list is empty' : 'No matching tasks') + '</h3>' +
+              '<p class="empty-text">' + (state.todos.length === 0 ? 'Add one-off tasks here so deadline changes never break your daily streaks.' : 'Try switching your status or tag filter.') + '</p>' +
+              (state.todos.length === 0 ? '<button type="button" class="btn btn-primary" data-action="new-todo">+ New Task</button>' : '') +
+            '</div>';
+          return;
+        }
+
+        var listHtml = '<div class="todo-list">';
+        for (var j = 0; j < filtered.length; j++) {
+          var td = filtered[j];
+          var priCls = td.priority === 'High' ? 'badge-high' : td.priority === 'Low' ? 'badge-low' : 'badge-medium';
+          listHtml +=
+            '<article class="todo-item ' + (td.done ? 'completed' : '') + '">' +
+              '<div class="todo-left">' +
+                '<button type="button" class="check-btn ' + (td.done ? 'checked' : '') + '" data-action="toggle-todo" data-id="' + esc(td.id) + '" aria-label="Toggle task">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+                '</button>' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<p class="todo-title">' + esc(td.title) + '</p>' +
+                  '<div class="todo-meta">' +
+                    '<span class="badge ' + priCls + '">' + esc(td.priority || 'Medium') + '</span>' +
+                    (td.tag ? '<span class="badge badge-tag">' + esc(td.tag) + '</span>' : '') +
+                    (td.dueDate ? '<span class="badge-date">' + esc(td.dueDate) + '</span>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+                '<button type="button" class="icon-btn" data-action="edit-todo" data-id="' + esc(td.id) + '" title="Edit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></button>' +
+                '<button type="button" class="icon-btn danger" data-action="delete-todo" data-id="' + esc(td.id) + '" title="Delete"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>' +
+              '</div>' +
+            '</article>';
+        }
+        listHtml += '</div>';
+        container.innerHTML = listHtml;
+      }
+
+      function openManageTagsModal() {
+        function buildTagsHtml() {
+          if (state.tags.length === 0) {
+            return '<p style="font-size:13px;color:var(--text-muted);text-align:center;padding:12px 0;">No custom tags yet. Add one above.</p>';
+          }
+          var out = '';
+          for (var i = 0; i < state.tags.length; i++) {
+            var tg = state.tags[i];
+            out +=
+              '<div class="tag-row">' +
+                '<span style="font-weight:700;font-size:14px;">' + esc(tg) + '</span>' +
+                '<button type="button" class="icon-btn danger" data-action="delete-tag" data-tag-name="' + esc(tg) + '" title="Delete tag">' +
+                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+                '</button>' +
+              '</div>';
+          }
+          return out;
+        }
+
+        openModal(
+          'Manage Custom Tags',
+          '<form id="add-tag-form" style="display:flex;gap:8px;margin-bottom:14px;">' +
+            '<input id="new-tag-input" class="input" type="text" maxlength="28" required placeholder="e.g., Physics, Gym, Apps" />' +
+            '<button type="submit" class="btn btn-primary">Add</button>' +
+          '</form>' +
+          '<div id="manage-tags-list">' + buildTagsHtml() + '</div>'
+        );
+
+        document.getElementById('add-tag-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = document.getElementById('new-tag-input');
+          var val = input.value.trim();
+          if (!val) return;
+          var exists = state.tags.some(function (t) { return t.toLowerCase() === val.toLowerCase(); });
+          if (exists) {
+            showToast('Tag already exists');
+            return;
+          }
+          state.tags.push(val);
+          saveState();
+          input.value = '';
+          document.getElementById('manage-tags-list').innerHTML = buildTagsHtml();
+          renderTodos();
+          showToast('Tag added');
+        });
+      }
+
+      function openTodoModal(todoId) {
+        var existing = todoId ? state.todos.find(function (x) { return x.id === todoId; }) : null;
+        var opts = '<option value="">No tag</option>';
+        for (var i = 0; i < state.tags.length; i++) {
+          var tg = state.tags[i];
+          opts += '<option value="' + esc(tg) + '"' + (existing && existing.tag === tg ? ' selected' : '') + '>' + esc(tg) + '</option>';
+        }
+
+        openModal(
+          existing ? 'Edit Task' : 'New Task',
+          '<form id="todo-form">' +
+            '<div class="field">' +
+              '<label for="todo-title-input">Title</label>' +
+              '<input id="todo-title-input" class="input" type="text" required placeholder="e.g., Finish draft" value="' + esc(existing ? existing.title : '') + '" />' +
+            '</div>' +
+            '<div class="field-row">' +
+              '<div class="field">' +
+                '<label for="todo-priority-input">Priority</label>' +
+                '<select id="todo-priority-input" class="select">' +
+                  '<option value="High"' + (existing && existing.priority === 'High' ? ' selected' : '') + '>High</option>' +
+                  '<option value="Medium"' + (!existing || existing.priority === 'Medium' ? ' selected' : '') + '>Medium</option>' +
+                  '<option value="Low"' + (existing && existing.priority === 'Low' ? ' selected' : '') + '>Low</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="todo-tag-input">Tag (Optional)</label>' +
+                '<select id="todo-tag-input" class="select">' + opts + '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="todo-date-input">Due Date (Optional)</label>' +
+              '<input id="todo-date-input" class="input" type="date" value="' + esc(existing ? existing.dueDate : '') + '" />' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary">' + (existing ? 'Save Task' : 'Add Task') + '</button>' +
+            '</div>' +
+          '</form>'
+        );
+
+        document.getElementById('todo-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var title = document.getElementById('todo-title-input').value.trim();
+          if (!title) return;
+          var priority = document.getElementById('todo-priority-input').value;
+          var tag = document.getElementById('todo-tag-input').value;
+          var dueDate = document.getElementById('todo-date-input').value;
+          if (existing) {
+            existing.title = title;
+            existing.priority = priority;
+            existing.tag = tag;
+            existing.dueDate = dueDate;
+            showToast('Task updated');
+          } else {
+            state.todos.unshift({ id: uid(), title: title, priority: priority, tag: tag, dueDate: dueDate, done: false });
+            showToast('Task added');
+          }
+          saveState();
+          closeModal();
+          renderTodos();
+        });
+      }
+
+      // ================= CALENDAR =================
+      function scrollCalendarOnce() {
+        if (calendarAutoScrolled) return;
+        var scroller = document.getElementById('cal-scroll');
+        if (!scroller) return;
+        var targetHour = Math.max(0, Math.min(new Date().getHours() - 1, 7));
+        scroller.scrollTop = targetHour * HOUR_PX;
+        calendarAutoScrolled = true;
+      }
+
+      function renderCalendar() {
+        document.getElementById('cal-mode-week').classList.toggle('active', calendarMode === 'week');
+        document.getElementById('cal-mode-day').classList.toggle('active', calendarMode === 'day');
+
+        var weekDays = [];
+        for (var i = 0; i < 7; i++) {
+          var d = addDays(weekStart, i);
+          weekDays.push({
+            dateStr: toYMD(d),
+            dayLabel: DAY_NAMES[i],
+            dayNum: d.getDate(),
+            monthShort: d.toLocaleDateString('en-US', { month: 'short' })
+          });
+        }
+
+        var first = weekDays[0];
+        var last = weekDays[6];
+        var firstYear = parseYMD(first.dateStr).getFullYear();
+        var lastYear = parseYMD(last.dateStr).getFullYear();
+        var rangeText = '';
+        if (firstYear !== lastYear) {
+          rangeText = first.monthShort + ' ' + first.dayNum + ', ' + firstYear + ' – ' + last.monthShort + ' ' + last.dayNum + ', ' + lastYear;
+        } else {
+          rangeText = first.monthShort + ' ' + first.dayNum + ' – ' + last.monthShort + ' ' + last.dayNum + ', ' + firstYear;
+        }
+        document.getElementById('cal-range-label').textContent = rangeText;
+
+        var todayStr = toYMD(new Date());
+        var dayTabsEl = document.getElementById('cal-day-tabs');
+        if (calendarMode === 'day') {
+          dayTabsEl.style.display = 'flex';
+          var tabsHtml = '';
+          for (var t = 0; t < weekDays.length; t++) {
+            var wd = weekDays[t];
+            var cls = 'cal-day-tab' + (wd.dateStr === todayStr ? ' today' : '') + (wd.dateStr === selectedDateStr ? ' active' : '');
+            tabsHtml += '<button type="button" class="' + cls + '" data-action="select-cal-date" data-date="' + wd.dateStr + '"><span>' + wd.dayLabel + '</span><span>' + wd.dayNum + '</span></button>';
+          }
+          dayTabsEl.innerHTML = tabsHtml;
+        } else {
+          dayTabsEl.style.display = 'none';
+        }
+
+        var activeCols = calendarMode === 'week'
+          ? weekDays
+          : [weekDays.find(function (w) { return w.dateStr === selectedDateStr; }) || weekDays[0]];
+
+        var headerEl = document.getElementById('cal-header');
+        headerEl.style.gridTemplateColumns = '54px repeat(' + activeCols.length + ', minmax(0, 1fr))';
+        var headerHtml = '<div class="cal-header-cell"></div>';
+        for (var h = 0; h < activeCols.length; h++) {
+          var col = activeCols[h];
+          headerHtml +=
+            '<div class="cal-header-cell ' + (col.dateStr === todayStr ? 'today' : '') + '">' +
+              '<div>' + col.dayLabel + '</div>' +
+              '<div class="cal-header-num">' + col.dayNum + '</div>' +
+            '</div>';
+        }
+        headerEl.innerHTML = headerHtml;
+
+        var axisHtml = '<div class="cal-axis">';
+        for (var hr = 0; hr < 24; hr++) {
+          axisHtml += '<div class="cal-axis-hour"><span>' + fmtHour(hr) + '</span></div>';
+        }
+        axisHtml += '</div>';
+
+        var now = new Date();
+        var nowTopPx = ((now.getHours() * 60 + now.getMinutes()) / 60) * HOUR_PX;
+
+        var colsHtml = '';
+        for (var c = 0; c < activeCols.length; c++) {
+          var dc = activeCols[c];
+          var slotsHtml = '';
+          for (var s = 0; s < 24; s++) {
+            var hh = String(s).padStart(2, '0');
+            slotsHtml += '<div class="cal-slot" data-action="new-event-slot" data-date="' + dc.dateStr + '" data-time="' + hh + ':00"></div>';
+          }
+
+          var dayEvents = state.events.filter(function (ev) { return ev.date === dc.dateStr; });
+          var eventsHtml = '';
+          for (var e = 0; e < dayEvents.length; e++) {
+            var ev = dayEvents[e];
+            var startMin = timeToMin(ev.startTime);
+            var endMin = Math.max(startMin + 20, timeToMin(ev.endTime));
+            var topPx = (startMin / 60) * HOUR_PX;
+            var heightPx = Math.max(22, ((endMin - startMin) / 60) * HOUR_PX);
+            var color = ev.color || 'emerald';
+            eventsHtml +=
+              '<button type="button" class="cal-event color-' + esc(color) + '" data-action="edit-event" data-id="' + esc(ev.id) + '" style="top:' + topPx + 'px;height:' + heightPx + 'px;">' +
+                '<div class="cal-event-title">' + esc(ev.title) + '</div>' +
+                (heightPx >= 36 ? '<div class="cal-event-time">' + fmtTime12(ev.startTime) + ' – ' + fmtTime12(ev.endTime) + '</div>' : '') +
+              '</button>';
+          }
+
+          var nowLine = dc.dateStr === todayStr ? '<div class="now-line" style="top:' + nowTopPx + 'px;"></div>' : '';
+          colsHtml += '<div class="cal-col ' + (calendarMode === 'day' ? 'day-single' : '') + '">' + slotsHtml + eventsHtml + nowLine + '</div>';
+        }
+
+        document.getElementById('cal-body').innerHTML = axisHtml + colsHtml;
+      }
+
+      function openEventModal(eventId, presetDate, presetStart) {
+        var existing = eventId ? state.events.find(function (x) { return x.id === eventId; }) : null;
+        var dateVal = existing ? existing.date : (presetDate || selectedDateStr || toYMD(new Date()));
+        var startVal = existing ? existing.startTime : (presetStart || '09:00');
+        var endDefaultH = Math.min(23, (parseInt(startVal.split(':')[0], 10) || 9) + 1);
+        var endVal = existing ? existing.endTime : (String(endDefaultH).padStart(2, '0') + ':00');
+        var colorVal = existing ? (existing.color || 'emerald') : 'emerald';
+
+        openModal(
+          existing ? 'Edit Event' : 'Add Event',
+          '<form id="event-form">' +
+            '<div class="field">' +
+              '<label for="ev-title-input">Title</label>' +
+              '<input id="ev-title-input" class="input" type="text" required placeholder="e.g., Physics revision" value="' + esc(existing ? existing.title : '') + '" />' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="ev-date-input">Date</label>' +
+              '<input id="ev-date-input" class="input" type="date" required value="' + esc(dateVal) + '" />' +
+            '</div>' +
+            '<div class="field-row">' +
+              '<div class="field">' +
+                '<label for="ev-start-input">Start Time</label>' +
+                '<input id="ev-start-input" class="input" type="time" required value="' + esc(startVal) + '" />' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="ev-end-input">End Time</label>' +
+                '<input id="ev-end-input" class="input" type="time" required value="' + esc(endVal) + '" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="ev-color-input">Color</label>' +
+              '<select id="ev-color-input" class="select">' +
+                '<option value="emerald"' + (colorVal === 'emerald' ? ' selected' : '') + '>Emerald</option>' +
+                '<option value="amber"' + (colorVal === 'amber' ? ' selected' : '') + '>Amber</option>' +
+                '<option value="sky"' + (colorVal === 'sky' ? ' selected' : '') + '>Sky</option>' +
+                '<option value="indigo"' + (colorVal === 'indigo' ? ' selected' : '') + '>Indigo</option>' +
+                '<option value="rose"' + (colorVal === 'rose' ? ' selected' : '') + '>Rose</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="ev-note-input">Note (Optional)</label>' +
+              '<input id="ev-note-input" class="input" type="text" placeholder="Optional details" value="' + esc(existing ? existing.note : '') + '" />' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              (existing ? '<button type="button" class="btn btn-danger btn-sm" data-action="delete-event" data-id="' + esc(existing.id) + '">Delete</button>' : '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>') +
+              '<button type="submit" class="btn btn-primary">' + (existing ? 'Save Event' : 'Add Event') + '</button>' +
+            '</div>' +
+          '</form>'
+        );
+
+        document.getElementById('event-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var title = document.getElementById('ev-title-input').value.trim();
+          var date = document.getElementById('ev-date-input').value;
+          var startTime = document.getElementById('ev-start-input').value;
+          var endTime = document.getElementById('ev-end-input').value;
+          var color = document.getElementById('ev-color-input').value;
+          var note = document.getElementById('ev-note-input').value.trim();
+          if (!title || !date) return;
+          if (timeToMin(endTime) <= timeToMin(startTime)) {
+            showToast('End time must be after start time');
+            return;
+          }
+          if (existing) {
+            existing.title = title;
+            existing.date = date;
+            existing.startTime = startTime;
+            existing.endTime = endTime;
+            existing.color = color;
+            existing.note = note;
+            showToast('Event updated');
+          } else {
+            state.events.push({ id: uid(), title: title, date: date, startTime: startTime, endTime: endTime, color: color, note: note });
+            showToast('Event added');
+          }
+          saveState();
+          closeModal();
+          renderCalendar();
+        });
+      }
+
+      // ================= NOTES =================
+      function renderNotes() {
+        var q = noteQuery.trim().toLowerCase();
+        var filtered = state.notes.filter(function (n) {
+          if (!q) return true;
+          return String(n.title || '').toLowerCase().indexOf(q) !== -1 || String(n.content || '').toLowerCase().indexOf(q) !== -1;
+        });
+
+        filtered.sort(function (a, b) {
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+
+        var container = document.getElementById('notes-container');
+        if (filtered.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>' +
+              '<h3 class="empty-title">' + (state.notes.length === 0 ? 'No notes yet' : 'No matching notes') + '</h3>' +
+              '<p class="empty-text">' + (state.notes.length === 0 ? 'Capture ideas, reminders, and study notes in one clean scratchpad.' : 'Try a different search query.') + '</p>' +
+              (state.notes.length === 0 ? '<button type="button" class="btn btn-primary" data-action="new-note">+ New Note</button>' : '') +
+            '</div>';
+          return;
+        }
+
+        var html = '<div class="notes-grid">';
+        for (var i = 0; i < filtered.length; i++) {
+          var n = filtered[i];
+          var dtStr = n.updatedAt ? new Date(n.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+          html +=
+            '<article class="note-card ' + (n.pinned ? 'pinned' : '') + '">' +
+              '<div class="note-head">' +
+                '<h3 class="note-title">' + esc(n.title || 'Untitled Note') + '</h3>' +
+                '<button type="button" class="icon-btn" data-action="toggle-pin-note" data-id="' + esc(n.id) + '" title="' + (n.pinned ? 'Unpin' : 'Pin') + '" style="' + (n.pinned ? 'color:#f59e0b;' : '') + '">' +
+                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (n.pinned ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1h1V3H7v2h1a1 1 0 0 1 1 1z"/></svg>' +
+                '</button>' +
+              '</div>' +
+              '<p class="note-body">' + esc(n.content || '') + '</p>' +
+              '<div class="note-foot">' +
+                '<span>' + esc(dtStr) + '</span>' +
+                '<div style="display:flex;gap:8px;align-items:center;">' +
+                  '<button type="button" style="color:#10b981;font-weight:700;font-size:12px;" data-action="edit-note" data-id="' + esc(n.id) + '">Edit</button>' +
+                  '<button type="button" style="color:#f43f5e;font-weight:700;font-size:12px;" data-action="delete-note" data-id="' + esc(n.id) + '">Delete</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+        html += '</div>';
+        container.innerHTML = html;
+      }
+
+      function openNoteModal(noteId) {
+        var existing = noteId ? state.notes.find(function (x) { return x.id === noteId; }) : null;
+        openModal(
+          existing ? 'Edit Note' : 'New Note',
+          '<form id="note-form">' +
+            '<div class="field">' +
+              '<label for="note-title-input">Title</label>' +
+              '<input id="note-title-input" class="input" type="text" placeholder="Note title" value="' + esc(existing ? existing.title : '') + '" />' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="note-content-input">Content</label>' +
+              '<textarea id="note-content-input" class="textarea" placeholder="Write anything...">' + esc(existing ? existing.content : '') + '</textarea>' +
+            '</div>' +
+            '<div class="field" style="display:flex;align-items:center;gap:8px;">' +
+              '<input id="note-pin-input" type="checkbox"' + (existing && existing.pinned ? ' checked' : '') + ' />' +
+              '<label for="note-pin-input" style="margin:0;cursor:pointer;">Pin this note</label>' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary">Save Note</button>' +
+            '</div>' +
+          '</form>'
+        );
+
+        document.getElementById('note-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var title = document.getElementById('note-title-input').value.trim();
+          var content = document.getElementById('note-content-input').value.trim();
+          var pinned = document.getElementById('note-pin-input').checked;
+          if (!title && !content) return;
+          if (existing) {
+            existing.title = title || 'Untitled Note';
+            existing.content = content;
+            existing.pinned = pinned;
+            existing.updatedAt = Date.now();
+            showToast('Note updated');
+          } else {
+            state.notes.unshift({ id: uid(), title: title || 'Untitled Note', content: content, pinned: pinned, updatedAt: Date.now() });
+            showToast('Note saved');
+          }
+          saveState();
+          closeModal();
+          renderNotes();
+        });
+      }
+
+      // ================= QUICK AI IMPORT =================
+      function openAiImportModal() {
+        var apiKey = getAiKey();
+        if (!apiKey) {
+          openModal(
+            'Quick AI Import Setup',
+            '<p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">Paste your free Google AI Studio Gemini API key to enable voice-to-app imports. It is stored privately in this browser only.</p>' +
+            '<div class="field">' +
+              '<label for="quick-ai-key-input">Gemini API Key</label>' +
+              '<input id="quick-ai-key-input" class="input" type="password" placeholder="AIzaSy..." />' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
+              '<button type="button" class="btn btn-primary" id="btn-save-quick-key">Save &amp; Continue</button>' +
+            '</div>'
+          );
+          document.getElementById('btn-save-quick-key').addEventListener('click', function () {
+            var k = document.getElementById('quick-ai-key-input').value.trim();
+            if (!k) {
+              showToast('Please paste an API key');
+              return;
+            }
+            try { localStorage.setItem(AI_KEY_STORAGE, k); } catch (err) {}
+            showToast('API key saved');
+            openAiImportModal();
+          });
+          return;
+        }
+
+        openModal(
+          'Quick AI Import',
+          '<p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">Use your keyboard microphone or type everything you want added. Gemini will sort it into your Habits, To-Do, Calendar, and Notes.</p>' +
+          '<form id="ai-import-form">' +
+            '<div class="field">' +
+              '<textarea id="ai-import-text" class="textarea" required placeholder="e.g., Add a high priority task to polish my Business IA ratios tomorrow, a calendar block from 4:30 to 6 PM for Deep Work, and a note with two ideas for my TOK essay..."></textarea>' +
+            '</div>' +
+            '<div id="ai-import-status" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;min-height:18px;"></div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary" id="btn-run-ai-import">Add to Momentum</button>' +
+            '</div>' +
+          '</form>'
+        );
+
+        document.getElementById('ai-import-form').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var promptText = document.getElementById('ai-import-text').value.trim();
+          if (!promptText) return;
+          if (!navigator.onLine) {
+            showToast('You are offline — connect to use AI Import');
+            return;
+          }
+
+          var submitBtn = document.getElementById('btn-run-ai-import');
+          var statusEl = document.getElementById('ai-import-status');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Parsing...';
+          statusEl.textContent = 'Sorting your items with Gemini...';
+
+          try {
+            var todayStr = toYMD(new Date());
+            var weekday = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+            var existingTags = state.tags.join(', ') || 'none';
+
+            var sysPrompt =
+              'You are a structured data parser for a personal organization app called Momentum. ' +
+              'Today is ' + weekday + ', ' + todayStr + '. ' +
+              'Existing user tags: ' + existingTags + '. ' +
+              'Parse the user message and return ONLY valid JSON with this exact shape: ' +
+              '{"habits":[{"name":"string","minViable":"string"}],' +
+              '"todos":[{"title":"string","priority":"High|Medium|Low","tag":"string","dueDate":"YYYY-MM-DD or empty"}],' +
+              '"events":[{"title":"string","date":"YYYY-MM-DD","startTime":"HH:MM","endTime":"HH:MM","color":"emerald|amber|sky|indigo|rose","note":"string"}],' +
+              '"notes":[{"title":"string","content":"string","pinned":false}]}. ' +
+              'Use empty arrays [] for categories not mentioned. Use 24-hour HH:MM format for times. Keep existing tag names if they match.';
+
+            var res = await fetch(
+              'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey),
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ role: 'user', parts: [{ text: sysPrompt + '\n\nUser input:\n' + promptText }] }],
+                  generationConfig: { responseMimeType: 'application/json' }
+                })
+              }
+            );
+
+            if (!res.ok) {
+              var errJson = await res.json().catch(function () { return {}; });
+              throw new Error((errJson.error && errJson.error.message) || ('API error ' + res.status));
+            }
+
+            var data = await res.json();
+            var rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '{}';
+            var parsed = JSON.parse(rawText);
+
+            var addedHabits = 0, addedTodos = 0, addedEvents = 0, addedNotes = 0;
+
+            if (Array.isArray(parsed.habits)) {
+              parsed.habits.forEach(function (h) {
+                if (h && h.name) {
+                  state.habits.unshift({ id: uid(), name: String(h.name).trim(), minViable: String(h.minViable || '').trim(), logs: {} });
+                  addedHabits++;
+                }
+              });
+            }
+            if (Array.isArray(parsed.todos)) {
+              parsed.todos.forEach(function (t) {
+                if (t && t.title) {
+                  var tagName = String(t.tag || '').trim();
+                  if (tagName && !state.tags.some(function (x) { return x.toLowerCase() === tagName.toLowerCase(); })) {
+                    state.tags.push(tagName);
+                  }
+                  var pri = ['High', 'Medium', 'Low'].indexOf(t.priority) !== -1 ? t.priority : 'Medium';
+                  state.todos.unshift({
+                    id: uid(),
+                    title: String(t.title).trim(),
+                    priority: pri,
+                    tag: tagName,
+                    dueDate: /^\d{4}-\d{2}-\d{2}$/.test(String(t.dueDate || '')) ? String(t.dueDate) : '',
+                    done: false
+                  });
+                  addedTodos++;
+                }
+              });
+            }
+            if (Array.isArray(parsed.events)) {
+              parsed.events.forEach(function (ev) {
+                if (ev && ev.title && ev.date && ev.startTime && ev.endTime) {
+                  var color = ['emerald', 'amber', 'sky', 'indigo', 'rose'].indexOf(ev.color) !== -1 ? ev.color : 'emerald';
+                  state.events.push({
+                    id: uid(),
+                    title: String(ev.title).trim(),
+                    date: String(ev.date),
+                    startTime: String(ev.startTime),
+                    endTime: String(ev.endTime),
+                    color: color,
+                    note: String(ev.note || '').trim()
+                  });
+                  addedEvents++;
+                }
+              });
+            }
+            if (Array.isArray(parsed.notes)) {
+              parsed.notes.forEach(function (n) {
+                if (n && (n.title || n.content)) {
+                  state.notes.unshift({
+                    id: uid(),
+                    title: String(n.title || 'Untitled Note').trim(),
+                    content: String(n.content || '').trim(),
+                    pinned: Boolean(n.pinned),
+                    updatedAt: Date.now()
+                  });
+                  addedNotes++;
+                }
+              });
+            }
+
+            var totalAdded = addedHabits + addedTodos + addedEvents + addedNotes;
+            if (totalAdded === 0) {
+              statusEl.textContent = 'No actionable items found. Try rephrasing.';
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Add to Momentum';
+              return;
+            }
+
+            saveState();
+            renderAll();
+            closeModal();
+
+            var summary = [];
+            if (addedHabits) summary.push(addedHabits + ' habit' + (addedHabits > 1 ? 's' : ''));
+            if (addedTodos) summary.push(addedTodos + ' task' + (addedTodos > 1 ? 's' : ''));
+            if (addedEvents) summary.push(addedEvents + ' event' + (addedEvents > 1 ? 's' : ''));
+            if (addedNotes) summary.push(addedNotes + ' note' + (addedNotes > 1 ? 's' : ''));
+            showToast('Added ' + summary.join(', '));
+          } catch (err) {
+            statusEl.textContent = err.message || 'Failed to parse with Gemini.';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Add to Momentum';
+          }
+        });
+      }
+
+      // ================= SETTINGS =================
+      function openSettingsModal() {
+        var cloudInfo = (window.momentumCloud && window.momentumCloud.getStatus) ? window.momentumCloud.getStatus() : { mode: 'local', email: null, uid: null };
+        var savedAiKey = getAiKey();
+        var authBlock = '';
+        if (cloudInfo.mode === 'ready' && cloudInfo.email) {
+          authBlock =
+            '<div style="padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:14px;">' +
+              '<div style="font-size:12px;color:var(--emerald);font-weight:700;margin-bottom:4px;">Cloud Sync Active</div>' +
+              '<div style="font-size:13px;font-weight:600;margin-bottom:4px;">' + esc(cloudInfo.email) + '</div>' +
+              '<div style="font-size:11px;color:var(--text-dim);margin-bottom:10px;word-break:break-all;">ID: ' + esc(cloudInfo.uid || '') + '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-action="cloud-sign-out">Sign Out</button>' +
+            '</div>';
+        } else if (cloudInfo.mode === 'ready') {
+          authBlock =
+            '<form id="cloud-auth-form" style="padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:14px;">' +
+              '<div style="font-size:12px;color:var(--emerald);font-weight:700;margin-bottom:8px;">Sign In to Sync Phone &amp; Laptop</div>' +
+              '<div class="field" style="margin-bottom:8px;"><input id="auth-email" class="input" type="email" required placeholder="Email address" /></div>' +
+              '<div class="field" style="margin-bottom:10px;"><input id="auth-password" class="input" type="password" required minlength="6" placeholder="Password (6+ chars)" /></div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button type="submit" class="btn btn-primary btn-sm" data-auth-mode="signin">Sign In</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btn-create-account">Create Account</button>' +
+              '</div>' +
+            '</form>';
+        } else {
+          authBlock =
+            '<div style="padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:14px;font-size:12px;color:var(--text-muted);">' +
+              'Running in offline-first local mode. Connect your Firebase config to enable cross-device sync.' +
+            '</div>';
+        }
+
+        var aiBlock =
+          '<div style="padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:14px;">' +
+            '<div style="font-size:12px;color:var(--sky);font-weight:700;margin-bottom:6px;">Quick AI Import (Gemini API Key)</div>' +
+            '<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Stored privately on this device only. Never uploaded to GitHub.</div>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<input id="settings-ai-key" class="input" type="password" placeholder="AIzaSy..." value="' + esc(savedAiKey) + '" />' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-save-ai-key">Save</button>' +
+            '</div>' +
+          '</div>';
+
+        openModal(
+          'Settings & Backup',
+          authBlock +
+          aiBlock +
+          '<p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;">All data is cached offline on this device. Export a JSON backup anytime.</p>' +
+          '<div class="field-row" style="margin-bottom:16px;">' +
+            '<button type="button" class="btn btn-primary" data-action="export-json">Export JSON</button>' +
+            '<label class="btn btn-secondary" style="cursor:pointer;">Import JSON<input type="file" accept=".json,application/json" id="import-json-input" style="display:none;" /></label>' +
+          '</div>' +
+          '<div style="padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;" id="clear-data-zone">' +
+            '<span style="font-size:12px;color:var(--text-dim);">Start completely fresh</span>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-action="ask-clear-data">Clear All Data</button>' +
+          '</div>'
+        );
+
+        var saveAiKeyBtn = document.getElementById('btn-save-ai-key');
+        if (saveAiKeyBtn) {
+          saveAiKeyBtn.addEventListener('click', function () {
+            var k = document.getElementById('settings-ai-key').value.trim();
+            try {
+              if (k) localStorage.setItem(AI_KEY_STORAGE, k);
+              else localStorage.removeItem(AI_KEY_STORAGE);
+            } catch (err) {}
+            showToast(k ? 'Gemini API key saved' : 'Gemini API key cleared');
+          });
+        }
+
+        var authForm = document.getElementById('cloud-auth-form');
+        if (authForm && window.momentumCloud) {
+          authForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var email = document.getElementById('auth-email').value.trim();
+            var pass = document.getElementById('auth-password').value;
+            window.momentumCloud.signIn(email, pass);
+          });
+          var createBtn = document.getElementById('btn-create-account');
+          if (createBtn) {
+            createBtn.addEventListener('click', function () {
+              var email = document.getElementById('auth-email').value.trim();
+              var pass = document.getElementById('auth-password').value;
+              if (!email || pass.length < 6) {
+                showToast('Enter email & 6+ char password');
+                return;
+              }
+              window.momentumCloud.signUp(email, pass);
+            });
+          }
+        }
+
+        var importInput = document.getElementById('import-json-input');
+        if (importInput) {
+          importInput.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var parsed = JSON.parse(String(reader.result || '{}'));
+                window.momentumApplyRemoteState(parsed);
+                if (window.momentumCloud && window.momentumCloud.push) {
+                  window.momentumCloud.push(state);
+                }
+                closeModal();
+                showToast('Backup imported');
+              } catch (err) {
+                showToast('Invalid JSON file');
+              }
+            };
+            reader.readAsText(file);
+          });
+        }
+      }
+
+      // ================= MODAL, TOAST & NAV =================
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2400);
+      }
+
+      function openModal(title, bodyHtml) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        document.getElementById('modal-backdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      }
+
+      function switchTab(tab) {
+        if (['streaks', 'todos', 'calendar', 'notes'].indexOf(tab) === -1) tab = 'streaks';
+        state.activeTab = tab;
+        saveState();
+
+        var panels = document.querySelectorAll('.tab-panel');
+        for (var i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle('active', panels[i].id === 'panel-' + tab);
+        }
+
+        var tabBtns = document.querySelectorAll('[data-tab]');
+        for (var j = 0; j < tabBtns.length; j++) {
+          tabBtns[j].classList.toggle('active', tabBtns[j].getAttribute('data-tab') === tab);
+        }
+
+        if (tab === 'calendar') {
+          renderCalendar();
+          setTimeout(scrollCalendarOnce, 40);
+        }
+      }
+
+      function renderAll() {
+        renderStreaks();
+        renderTodos();
+        renderCalendar();
+        renderNotes();
+      }
+
+      // ================= CENTRAL EVENT DELEGATION =================
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+
+        if (target.id === 'modal-backdrop') {
+          closeModal();
+          return;
+        }
+
+        var tabBtn = target.closest('[data-tab]');
+        if (tabBtn) {
+          switchTab(tabBtn.getAttribute('data-tab'));
+          return;
+        }
+
+        var statusBtn = target.closest('#todo-status-pills .pill');
+        if (statusBtn) {
+          todoStatusFilter = statusBtn.getAttribute('data-status') || 'all';
+          renderTodos();
+          return;
+        }
+
+        var tagBtn = target.closest('#todo-tag-pills [data-tag]');
+        if (tagBtn) {
+          todoTagFilter = tagBtn.getAttribute('data-tag') || 'ALL';
+          renderTodos();
+          return;
+        }
+
+        var actionEl = target.closest('[data-action]');
+        if (!actionEl) return;
+        var action = actionEl.getAttribute('data-action');
+        var id = actionEl.getAttribute('data-id');
+
+        if (action === 'close-modal') {
+          closeModal();
+        } else if (action === 'new-habit') {
+          openHabitModal(null);
+        } else if (action === 'edit-habit') {
+          openHabitModal(id);
+        } else if (action === 'delete-habit') {
+          state.habits = state.habits.filter(function (h) { return h.id !== id; });
+          saveState();
+          renderStreaks();
+          showToast('Habit deleted');
+        } else if (action === 'toggle-habit-done') {
+          var hd = state.habits.find(function (h) { return h.id === id; });
+          if (hd) {
+            if (!hd.logs) hd.logs = {};
+            var tk = toYMD(new Date());
+            hd.logs[tk] = hd.logs[tk] === 'done' ? '' : 'done';
+            saveState();
+            renderStreaks();
+          }
+        } else if (action === 'toggle-habit-freeze') {
+          var hf = state.habits.find(function (h) { return h.id === id; });
+          if (hf) {
+            if (!hf.logs) hf.logs = {};
+            var fk = toYMD(new Date());
+            hf.logs[fk] = hf.logs[fk] === 'frozen' ? '' : 'frozen';
+            saveState();
+            renderStreaks();
+          }
+        } else if (action === 'new-todo') {
+          openTodoModal(null);
+        } else if (action === 'edit-todo') {
+          openTodoModal(id);
+        } else if (action === 'toggle-todo') {
+          var td = state.todos.find(function (t) { return t.id === id; });
+          if (td) {
+            td.done = !td.done;
+            saveState();
+            renderTodos();
+          }
+        } else if (action === 'delete-todo') {
+          state.todos = state.todos.filter(function (t) { return t.id !== id; });
+          saveState();
+          renderTodos();
+          showToast('Task deleted');
+        } else if (action === 'manage-tags') {
+          openManageTagsModal();
+        } else if (action === 'delete-tag') {
+          var tName = actionEl.getAttribute('data-tag-name');
+          state.tags = state.tags.filter(function (t) { return t !== tName; });
+          state.todos.forEach(function (t) { if (t.tag === tName) t.tag = ''; });
+          if (todoTagFilter === tName) todoTagFilter = 'ALL';
+          saveState();
+          renderTodos();
+          openManageTagsModal();
+          showToast('Tag deleted');
+        } else if (action === 'select-cal-date') {
+          selectedDateStr = actionEl.getAttribute('data-date') || selectedDateStr;
+          renderCalendar();
+        } else if (action === 'new-event-slot') {
+          openEventModal(null, actionEl.getAttribute('data-date'), actionEl.getAttribute('data-time'));
+        } else if (action === 'edit-event') {
+          e.stopPropagation();
+          openEventModal(id);
+        } else if (action === 'delete-event') {
+          state.events = state.events.filter(function (ev) { return ev.id !== id; });
+          saveState();
+          closeModal();
+          renderCalendar();
+          showToast('Event deleted');
+        } else if (action === 'new-note') {
+          openNoteModal(null);
+        } else if (action === 'edit-note') {
+          openNoteModal(id);
+        } else if (action === 'delete-note') {
+          state.notes = state.notes.filter(function (n) { return n.id !== id; });
+          saveState();
+          renderNotes();
+          showToast('Note deleted');
+        } else if (action === 'toggle-pin-note') {
+          var np = state.notes.find(function (n) { return n.id === id; });
+          if (np) {
+            np.pinned = !np.pinned;
+            saveState();
+            renderNotes();
+          }
+        } else if (action === 'export-json') {
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'momentum-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup downloaded');
+        } else if (action === 'ask-clear-data') {
+          var zone = document.getElementById('clear-data-zone');
+          if (zone) {
+            zone.innerHTML =
+              '<span style="font-size:12px;color:#f43f5e;font-weight:700;">Delete everything?</span>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">Cancel</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-action="confirm-clear-data">Yes, Clear</button>' +
+              '</div>';
+          }
+        } else if (action === 'confirm-clear-data') {
+          state = createEmptyState();
+          saveState();
+          closeModal();
+          renderAll();
+          switchTab('streaks');
+          showToast('All data cleared');
+        } else if (action === 'cloud-sign-out') {
+          if (window.momentumCloud && window.momentumCloud.signOut) {
+            window.momentumCloud.signOut();
+          }
+        }
+      });
+
+      window.momentumApplyRemoteState = function (remote) {
+        if (!remote || typeof remote !== 'object') return;
+        state = {
+          activeTab: ['streaks', 'todos', 'calendar', 'notes'].indexOf(remote.activeTab) !== -1 ? remote.activeTab : state.activeTab,
+          habits: Array.isArray(remote.habits) ? remote.habits : [],
+          tags: Array.isArray(remote.tags) ? remote.tags : [],
+          todos: Array.isArray(remote.todos) ? remote.todos : [],
+          events: Array.isArray(remote.events) ? remote.events : [],
+          notes: Array.isArray(remote.notes) ? remote.notes : []
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+        renderAll();
+      };
+
+      window.momentumShowToast = showToast;
+      window.momentumCloseModal = closeModal;
+
+      document.addEventListener('DOMContentLoaded', function () {
+        state = loadState();
+        updateHeaderDates();
+
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('open-settings-desktop').addEventListener('click', openSettingsModal);
+        document.getElementById('open-settings-mobile').addEventListener('click', openSettingsModal);
+        document.getElementById('btn-ai-import').addEventListener('click', openAiImportModal);
+        document.getElementById('btn-new-habit').addEventListener('click', function () { openHabitModal(null); });
+        document.getElementById('btn-new-todo').addEventListener('click', function () { openTodoModal(null); });
+        document.getElementById('btn-manage-tags').addEventListener('click', openManageTagsModal);
+        document.getElementById('btn-new-event').addEventListener('click', function () { openEventModal(null, selectedDateStr, '09:00'); });
+        document.getElementById('btn-new-note').addEventListener('click', function () { openNoteModal(null); });
+
+        document.getElementById('cal-prev').addEventListener('click', function () {
+          weekStart = addDays(weekStart, -7);
+          selectedDateStr = toYMD(addDays(parseYMD(selectedDateStr), -7));
+          renderCalendar();
+        });
+        document.getElementById('cal-next').addEventListener('click', function () {
+          weekStart = addDays(weekStart, 7);
+          selectedDateStr = toYMD(addDays(parseYMD(selectedDateStr), 7));
+          renderCalendar();
+        });
+        document.getElementById('cal-today').addEventListener('click', function () {
+          var now = new Date();
+          weekStart = getMonday(now);
+          selectedDateStr = toYMD(now);
+          renderCalendar();
+          calendarAutoScrolled = false;
+          scrollCalendarOnce();
+        });
+        document.getElementById('cal-mode-week').addEventListener('click', function () {
+          calendarMode = 'week';
+          renderCalendar();
+        });
+        document.getElementById('cal-mode-day').addEventListener('click', function () {
+          calendarMode = 'day';
+          renderCalendar();
+        });
+
+        document.getElementById('note-search').addEventListener('input', function (e) {
+          noteQuery = e.target.value || '';
+          renderNotes();
+        });
+
+        renderAll();
+        switchTab(state.activeTab);
+      });
+    })();
+  </script>
+
+  <!-- Firebase Cloud Sync & Offline Persistence -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot,
+      enableIndexedDbPersistence
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const STANDALONE_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCQ916tIgBv-sKqkCIXLGFxCzaXkZpPr8U",
+      authDomain: "momentum-9bb58.firebaseapp.com",
+      projectId: "momentum-9bb58",
+      storageBucket: "momentum-9bb58.firebasestorage.app",
+      messagingSenderId: "986931926700",
+      appId: "1:986931926700:web:46804fe10aeb88db5df109",
+      measurementId: "G-MDSR00EMDV"
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubDoc = null;
+    let lastPushAt = 0;
+
+    function setSyncPill(mode, label) {
+      const el = document.getElementById('sync-status-desktop');
+      if (!el) return;
+      el.className = 'sync-pill ' + mode;
+      el.innerHTML = '<span class="sync-dot"></span><span>' + label + '</span>';
+    }
+
+    window.addEventListener('online', () => {
+      if (currentUser) setSyncPill('synced', 'Synced');
+    });
+    window.addEventListener('offline', () => {
+      setSyncPill('offline', 'Offline');
+    });
+
+    async function initFirebase() {
+      const hasEnvConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+      const hasStandaloneConfig = STANDALONE_FIREBASE_CONFIG && typeof STANDALONE_FIREBASE_CONFIG === 'object' && STANDALONE_FIREBASE_CONFIG.apiKey;
+      if (!hasEnvConfig && !hasStandaloneConfig) {
+        setSyncPill('offline', 'Local');
+        return;
+      }
+      try {
+        const firebaseConfig = hasStandaloneConfig ? STANDALONE_FIREBASE_CONFIG : JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        try {
+          await enableIndexedDbPersistence(db);
+        } catch (persistErr) {
+          // Multi-tab or private browsing fallback
+        }
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (unsubDoc) {
+            unsubDoc();
+            unsubDoc = null;
+          }
+          if (!user) {
+            setSyncPill('offline', 'Signed Out');
+            return;
+          }
+          setSyncPill(navigator.onLine ? 'syncing' : 'offline', navigator.onLine ? 'Syncing' : 'Offline');
+
+          const stateDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'momentum', 'state');
+          unsubDoc = onSnapshot(
+            stateDocRef,
+            (snap) => {
+              if (snap.exists() && Date.now() - lastPushAt > 1200) {
+                const data = snap.data();
+                if (data && data.payload && window.momentumApplyRemoteState) {
+                  try {
+                    window.momentumApplyRemoteState(JSON.parse(data.payload));
+                  } catch (e) {}
+                }
+              }
+              setSyncPill(navigator.onLine ? 'synced' : 'offline', navigator.onLine ? 'Synced' : 'Offline');
+            },
+            () => {
+              setSyncPill('offline', 'Offline');
+            }
+          );
+        });
+      } catch (err) {
+        setSyncPill('offline', 'Local');
+      }
+    }
+
+    window.momentumCloud = {
+      getStatus() {
+        return {
+          mode: db && auth ? 'ready' : 'local',
+          email: currentUser && currentUser.email ? currentUser.email : null,
+          uid: currentUser ? currentUser.uid : null
+        };
+      },
+      async push(stateObj) {
+        if (!db || !currentUser) return;
+        lastPushAt = Date.now();
+        setSyncPill(navigator.onLine ? 'syncing' : 'offline', navigator.onLine ? 'Syncing' : 'Offline');
+        try {
+          const stateDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'momentum', 'state');
+          await setDoc(stateDocRef, {
+            payload: JSON.stringify(stateObj),
+            updatedAt: Date.now()
+          }, { merge: true });
+          setSyncPill(navigator.onLine ? 'synced' : 'offline', navigator.onLine ? 'Synced' : 'Offline');
+        } catch (err) {
+          setSyncPill('offline', 'Offline');
+        }
+      },
+      async signIn(email, password) {
+        if (!auth) return;
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          if (window.momentumCloseModal) window.momentumCloseModal();
+          if (window.momentumShowToast) window.momentumShowToast('Signed in & syncing');
+        } catch (err) {
+          if (window.momentumShowToast) window.momentumShowToast(err.message || 'Sign in failed');
+        }
+      },
+      async signUp(email, password) {
+        if (!auth) return;
+        try {
+          await createUserWithEmailAndPassword(auth, email, password);
+          if (window.momentumCloseModal) window.momentumCloseModal();
+          if (window.momentumShowToast) window.momentumShowToast('Account created');
+        } catch (err) {
+          if (window.momentumShowToast) window.momentumShowToast(err.message || 'Account creation failed');
+        }
+      },
+      async signOut() {
+        if (!auth) return;
+        try {
+          await signOut(auth);
+          if (window.momentumCloseModal) window.momentumCloseModal();
+          if (window.momentumShowToast) window.momentumShowToast('Signed out');
+        } catch (err) {}
+      }
+    };
+
+    initFirebase();
+  </script>
+</body>
+</html>
